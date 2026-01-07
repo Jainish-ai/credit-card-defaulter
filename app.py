@@ -2,14 +2,9 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# =============================
-# Load model
-# =============================
 model = joblib.load("extra_trees_model.pkl")
 
-# =============================
-# Load encoders
-# =============================
+
 encoders = {
     "Sex": joblib.load("le_Sex_encoder.pkl"),
     "Housing": joblib.load("le_Housing_encoder.pkl"),
@@ -19,9 +14,7 @@ encoders = {
     "Purpose": joblib.load("le_Purpose_encoder.pkl"),
 }
 
-# =============================
-# Streamlit UI
-# =============================
+
 st.title("Credit Risk Prediction App")
 
 age = st.number_input("Age", 18, 80, 30)
@@ -37,9 +30,7 @@ purpose = st.selectbox("Purpose", [
 credit_amount = st.number_input("Credit amount", min_value=100, value=1000)
 duration = st.number_input("Duration", min_value=1, value=12)
 
-# =============================
-# Prediction
-# =============================
+
 if st.button("Predict"):
     input_data = pd.DataFrame({
         "Age": [age],
